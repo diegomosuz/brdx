@@ -1,0 +1,32 @@
+# convenciones.yaml · convención de nombres y patrones de rutinas
+# Solo apoyo: si el código contradice la convención, manda el código y la diferencia sale en convencion.xlsx.
+# Referencia: docs/brdx-cli-modulos.md, sección 2.6; respuestas del banco en docs/decisiones/README.md.
+version: 1
+
+programas:
+  # Posiciones 1 y 2: sistema o módulo; 3 y 4: tipo; 5 a 8: número (puede ser alfanumérico, como BG4CTR10).
+  patron: "^(?P<sistema>[A-Z0-9]{2})(?P<tipo>[0-9]C)(?P<numero>[A-Z0-9]{4})$"
+  tipos:
+    1C: { modo: online, db2: false, rutina: false, descripcion: "Online sin DB2 directo" }
+    2C: { modo: online, db2: true, rutina: false, descripcion: "Online con DB2, directo o mediante persistencia" }
+    3C: { modo: batch, db2: false, rutina: false, descripcion: "Batch sin DB2" }
+    4C: { modo: batch, db2: true, rutina: false, descripcion: "Batch con DB2" }
+    7C: { modo: online, db2: null, rutina: true, descripcion: "Rutina online" }
+    9C: { modo: batch, db2: null, rutina: true, descripcion: "Rutina batch" }
+  persistencia: "^[A-Z0-9]{2}2C1[0-9A-Z]{3}$"   # en el sintético v2 la persistencia va en xx2C1nnn; en el real, a contrastar
+
+rutinas:
+  tablas_corporativas:
+    aplicativos: [TC]                   # rutinas TC: consultan tablas corporativas por número de tabla
+    programas: []                       # rutinas TC fuera de TC, confirmadas por el equipo
+  arquitectura:
+    aplicativos: [AR]                   # errores, cancelaciones y auditoría
+    programas: []                       # rutinas de arquitectura fuera de AR, confirmadas por el equipo
+
+transacciones:
+  patron: "^[A-Z0-9]{4}$"
+  # Patrones de transacciones declaradas en comentarios (el banco dijo que muchos programas lo hacen).
+  # Ilustrativos: se ajustan con lo que muestre brdx index sobre el código real.
+  comentarios:
+    - "(?i)\\bTRANSACCI(?:ON|ONES)\\b\\s*:?\\s*(?P<transaccion>[A-Z0-9]{4})"
+    - "(?i)\\bTRX\\b\\s*:?\\s*(?P<transaccion>[A-Z0-9]{4})"

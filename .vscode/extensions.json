@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "github.copilot-chat",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "ms-python.mypy-type-checker",
+    "ms-azuretools.vscode-containers",
+    "redhat.vscode-yaml",
+    "editorconfig.editorconfig",
+    "bierner.markdown-mermaid",
+    "broadcommfd.cobol-language-support",
+    "vscjava.vscode-java-pack"
+  ]
+}

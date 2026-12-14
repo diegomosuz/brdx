@@ -1,0 +1,22 @@
+# Todo el texto con LF en el repositorio y en la copia de trabajo, también en Windows
+* text=auto eol=lf
+
+# Fuentes mainframe de pruebas: LF y sin conversiones
+*.cbl text eol=lf
+*.cpy text eol=lf
+*.jcl text eol=lf
+*.bms text eol=lf
+*.sh  text eol=lf
+
+# Binarios
+*.docx binary
+*.dotx binary
+*.xlsx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.svg  text eol=lf
+*.ebc  binary
+*.tar  binary
+*.gz   binary
+*.zip  binary

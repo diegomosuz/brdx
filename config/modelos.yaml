@@ -1,0 +1,34 @@
+# modelos.yaml · perfiles de gateway y alias de modelos
+# Se monta en los contenedores; no va dentro de la imagen. Referencia: docs/diseno.md, "Conexión a modelos y capa de IA".
+# Nunca escribas aquí la URL real ni la clave: la URL sale de compose/.env (fuera de Git) y la clave es un secreto de Docker.
+version: 1
+perfil: pwc                             # o banco; también con BRDX_PERFIL o --perfil
+
+perfiles:
+  pwc:
+    url: "${BRDX_URL_GATEWAY_PWC}"      # se resuelve desde el entorno; marcador: https://<gateway-genai-pwc>
+    clave: llm_api_key                  # nombre del secreto de Docker, nunca el valor
+    repositorios: [sintetico]           # el perfil pwc no acepta otro código
+    temperatura: 0
+    alias:
+      clasificador: openai.gpt-4o-2024-11-20
+      redactor: openai.gpt-4o-2024-11-20
+      verificador: "<modelo-de-otra-familia>"   # completar en el hito 4 con lo que ofrezca el gateway
+  banco:
+    url: "https://<litellm-del-banco>"
+    clave: llm_api_key
+    temperatura: 0
+    alias:
+      clasificador: "<modelo-del-banco>"
+      redactor: "<modelo-del-banco>"
+      verificador: "<modelo-del-banco>"
+
+red:
+  ca_bundle: /run/secrets/ca_interna    # opcional: certificados internos, si el gateway los usa
+  proxy: null
+  timeout_s: 120
+  reintentos: 5
+
+fichas:
+  ventana_contexto_conservadora: 32000  # se usa si el gateway no informa la ventana
+  salida_maxima_conservadora: 4096

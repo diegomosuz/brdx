@@ -1,0 +1,22 @@
+# sinonimos.yaml · sinónimos funcionales y técnicos
+# Se usan en la búsqueda léxica del perímetro y en el contraste con el catálogo del banco.
+# Cada grupo es una lista de términos equivalentes; se comparan sin acentos, mayúsculas ni plurales.
+version: 1
+funcionales:
+  - [alta, apertura, creacion, "dar de alta", abrir]
+  - [baja, cierre, cancelacion, "dar de baja", cerrar]
+  - [modificacion, actualizacion, cambio, mantenimiento]
+  - [consulta, inquiry, listado]
+  - [cuenta, cta, "caja de ahorro", "cuenta corriente"]
+  - [titular, cotitular, propietario]
+  - [bloqueo, retencion, embargo, inmovilizacion]
+  - [traspaso, transferencia]
+  - [chequera, talonario]
+  - [incidencia, "partida pendiente"]
+  - [reactivar, rehabilitar, desbloquear]
+tecnicos:
+  - [importe, monto, amount, amt]
+  - [saldo, balance]
+  - [cliente, customer, cust]
+  - [fecha, date, fec]
+  - [estado, state, status]

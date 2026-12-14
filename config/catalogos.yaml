@@ -1,0 +1,18 @@
+# catalogos.yaml · perfil de los catálogos de 00_catalog
+# Lo propone brdx index (catalogos.xlsx) y el equipo lo confirma aquí. No se suponen columnas:
+# hasta que un catálogo se confirma, se usa solo como apoyo. Referencia: docs/brdx-cli-modulos.md, 3.6.
+version: 1
+catalogos: []
+
+# Ejemplo ilustrativo, con nombres de hoja y de columnas ficticios:
+# catalogos:
+#   - archivo: 00_catalog/preformatos.xlsx
+#     hoja: HOJA1
+#     columnas:
+#       aplicativo: COL_APP
+#       transaccion: COL_TRX
+#       programa: COL_SERVICIO
+#       copybook: COL_COPY
+#       nombre: COL_DESCRIPCION
+#     confirmado_por: "Líder técnico PwC"
+#     fecha: 2027-01-10

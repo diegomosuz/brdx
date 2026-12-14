@@ -1,0 +1,42 @@
+# aplicativos.yaml · catálogo de aplicativos y módulos
+# En el sintético sale de 00_catalog/applications.csv; en el banco, del catálogo de aplicativos y módulos de ICBC
+# (fuente catalogo-aplicativos). Referencia: docs/brdx-cli-modulos.md, secciones 2.4 y 2.6.
+#
+# codigo     código del aplicativo o módulo (prefijo de los miembros); no siempre coincide con la carpeta
+# carpeta    carpeta en el repositorio (puede tener paréntesis)
+# tipo       aplicacion | modulo | infraestructura
+# madre      aplicación madre de un módulo; brdx discover --app BG barre también sus módulos
+# codigo_id  código que llevan los IDs de los elementos que viven aquí (RN-<codigo_id>-NNN-...)
+#
+# DECISIÓN PENDIENTE (P-01, docs/decisiones/README.md): en los módulos de BG(1), codigo_id puede ser el
+# código del módulo (recomendado, valor actual) o "BG" (código de la madre). Se cambia aquí, sin tocar código.
+version: 1
+
+madres:
+  "BG(1)": { aplicativo: BG, nombre: "Cuentas" }
+
+aplicativos:
+  - { codigo: BG, carpeta: "BG", tipo: aplicacion, madre: "BG(1)", nombre: "Cuentas", codigo_id: BG }
+  - { codigo: BL, carpeta: "BL", tipo: modulo, madre: "BG(1)", nombre: "Sistema de código de operación", codigo_id: BL }
+  - { codigo: BO, carpeta: "BO", tipo: modulo, madre: "BG(1)", nombre: "Impactación de OPS", codigo_id: BO }
+  - { codigo: BP, carpeta: "BP", tipo: modulo, madre: "BG(1)", nombre: "Lanzamiento de OPS", codigo_id: BP }
+  - { codigo: BQ, carpeta: "BQ", tipo: modulo, madre: "BG(1)", nombre: "Bloqueos - avisos (chequeras)", codigo_id: BQ }
+  - { codigo: BX, carpeta: "BX", tipo: modulo, madre: "BG(1)", nombre: "Tratamiento de incidencias (partidas pendientes)", codigo_id: BX }
+  - { codigo: PQ, carpeta: "PQ", tipo: modulo, madre: "BG(1)", nombre: "Paquetes de productos", codigo_id: PQ }
+  - { codigo: YY, carpeta: "YY", tipo: modulo, madre: "BG(1)", nombre: "Lista de tareas", codigo_id: YY }
+  - { codigo: AC, carpeta: "AC", tipo: aplicacion, madre: null, nombre: "Administración corporativa y facultades", codigo_id: AC }
+  - { codigo: AI, carpeta: "AI", tipo: aplicacion, madre: null, nombre: "Identidades y clientes", codigo_id: AI }
+  - { codigo: AL, carpeta: "AL", tipo: aplicacion, madre: null, nombre: "Alertas y listas", codigo_id: AL }
+  - { codigo: AM, carpeta: "AM", tipo: aplicacion, madre: null, nombre: "Medios de pago", codigo_id: AM }
+  - { codigo: AP, carpeta: "AP", tipo: aplicacion, madre: null, nombre: "Préstamos", codigo_id: AP }
+  - { codigo: AS, carpeta: "AS", tipo: aplicacion, madre: null, nombre: "Productos y servicios", codigo_id: AS }
+  - { codigo: B1, carpeta: "BA(1)", tipo: aplicacion, madre: null, nombre: "Archivo contable histórico", codigo_id: B1 }
+  - { codigo: BA, carpeta: "BA", tipo: aplicacion, madre: null, nombre: "Contabilidad", codigo_id: BA }
+  - { codigo: BE, carpeta: "BE", tipo: aplicacion, madre: null, nombre: "Títulos", codigo_id: BE }
+  - { codigo: BK, carpeta: "BK", tipo: aplicacion, madre: null, nombre: "Caja y tesorería", codigo_id: BK }
+  - { codigo: BS, carpeta: "BS", tipo: aplicacion, madre: null, nombre: "Basilea Service System", codigo_id: BS }
+  - { codigo: BT, carpeta: "BT(1)", tipo: aplicacion, madre: null, nombre: "Banca telefónica", codigo_id: BT }
+  - { codigo: BY, carpeta: "BY", tipo: aplicacion, madre: null, nombre: "Business Transfers", codigo_id: BY }
+  - { codigo: TC, carpeta: "TC", tipo: aplicacion, madre: null, nombre: "Tablas corporativas", codigo_id: TC }
+  - { codigo: AR, carpeta: "AR", tipo: infraestructura, madre: null, nombre: "Arquitectura técnica (alias elegido)", codigo_id: AR }
+  - { codigo: QG, carpeta: "QG", tipo: aplicacion, madre: null, nombre: "Auxiliar (nombre funcional desconocido)", codigo_id: QG }

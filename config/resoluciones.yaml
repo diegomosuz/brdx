@@ -1,0 +1,33 @@
+# resoluciones.yaml · lo que el código no resuelve solo
+# Despacho de transacciones, destinos de llamadas dinámicas, copybooks o PROCs ausentes y despachadores centrales.
+# Cada entrada lleva justificacion, autor y fecha; sin ellas la configuración no valida (brdx config check, código 5).
+# Nunca se cargan aquí respuestas de la verdad de base del sintético. Referencia: docs/brdx-cli-modulos.md, 2.6.
+version: 1
+despacho: []
+llamadas_dinamicas: []
+ausentes: []
+despachadores_centrales: []
+
+# Ejemplos ilustrativos de la guía, con nombres ficticios:
+# despacho:
+#   - transaccion: XX01
+#     programa: XX1C0000
+#     justificacion: "El comentario de cabecera y el EVALUATE de XX1C0000 coinciden"
+#     autor: "Líder técnico PwC"
+#     fecha: 2027-01-20
+#
+# llamadas_dinamicas:
+#   - origen: { programa: XX2C0100, lineas: "412-415" }
+#     variable: WS-PGM-DESTINO
+#     destinos: [XX7C0010]
+#     justificacion: "Confirmado por el funcional experto de XX en la sesión VAL-0004"
+#     autor: "Líder técnico PwC"
+#     fecha: 2027-01-22
+#
+# ausentes:
+#   - tipo: copybook
+#     nombre: ARQCOM01
+#     tratamiento: caja-negra
+#     justificacion: "Copybook de arquitectura que no está en la extracción"
+#     autor: "Líder técnico PwC"
+#     fecha: 2027-01-22

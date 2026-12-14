@@ -1,0 +1,60 @@
+{
+  // Copilot: usa .github/copilot-instructions.md y las instrucciones por área (.github/instructions)
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "chat.includeApplyingInstructions": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Usa Conventional Commits con la descripción en español neutro, en imperativo y en minúsculas, por ejemplo: feat(indice): resolver COPY por miembro en todo el repositorio. Ámbitos: cli, worker, nucleo, cola, seguimiento, db, repo, indice, ri, analisis, fuentes, descubrimiento, perimetro, extraccion, verificacion, ia, brd, revision, mejora, bench, jvm, docker, compose, config, ci, docs."
+    }
+  ],
+
+  // Archivos: UTF-8 y LF en todo el repositorio (ver .gitattributes y .editorconfig)
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.associations": {
+    "*.cbl": "cobol",
+    "*.cpy": "cobol"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true,
+    "**/.pytest_cache": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/salidas": true,
+    "**/entrada": true,
+    "**/target": true,
+    "**/*.tar": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/salidas/**": true,
+    "**/target/**": true
+  },
+
+  // Python 3.14: ruff (formato y lint), mypy estricto y pytest
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests", "-m", "not volumen and not red"],
+  "mypy-type-checker.importStrategy": "fromEnvironment",
+  "ruff.importStrategy": "fromEnvironment",
+
+  // Markdown y COBOL: no recortar espacios (en COBOL las columnas importan)
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+  "[cobol]": {
+    "files.trimTrailingWhitespace": false
+  }
+}

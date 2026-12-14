@@ -1,0 +1,23 @@
+# frontera.yaml · hasta dónde se analiza
+# Rutinas técnicas confirmadas, cajas negras con su contrato y decisiones de frontera.
+# Cada entrada lleva justificacion, autor y fecha. Referencia: docs/diseno.md, "Política de frontera".
+version: 1
+rutinas_tecnicas: []
+cajas_negras: []
+decisiones: []
+
+# Ejemplos ilustrativos, con nombres ficticios:
+# rutinas_tecnicas:
+#   - programa: XX7C0900
+#     funcion: "Conversión de fechas"
+#     justificacion: "Sin decisiones funcionales en su inventario"
+#     autor: "Líder técnico PwC"
+#     fecha: 2027-01-22
+#
+# cajas_negras:
+#   - programa: XX2C0040
+#     contrato: "Recibe la COMMAREA y registra la auditoría de la operación; no devuelve resultado funcional"
+#     motivo: auditoria
+#     justificacion: "Confirmado con el funcional experto de XX"
+#     autor: "Líder técnico PwC"
+#     fecha: 2027-01-22

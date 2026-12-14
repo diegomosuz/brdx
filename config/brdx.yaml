@@ -1,0 +1,43 @@
+# brdx.yaml · configuración general
+# Desarrollo con el repositorio sintético (perfil pwc). En el banco vive en /opt/brdx/config/brdx.yaml.
+# Referencia: docs/brdx-cli-modulos.md, sección 2.6. Sin secretos ni URLs internas.
+version: 1
+
+repositorio:
+  id: sintetico                         # el perfil pwc solo acepta este repositorio
+  nombre: mainframe-legacy-code
+  url: https://github.com/pwc-ar-adv-ai/mainframe-legacy-code.git
+  origen_local: /fuente/sintetico       # clon montado en solo lectura por compose.dev.yml (BRDX_SINTETICO)
+  ref: 329c914674626261508c5d6b557a3c5485f2241d    # commit de referencia; si la copia de PwC tiene otro, se registra aquí y en docs/sintetico.md
+  arbol_esperado: b52b418de653311dd502614d39c14542ab2f93ab   # huella del contenido; brdx sync la verifica
+  credenciales: git_credenciales        # nombre del secreto de Docker (solo lectura); no se usa si se copia desde origen_local
+
+indice:
+  incluir:                              # solo lo que existiría en el banco (docs/sintetico.md)
+    - "*/src/**"
+    - "00_catalog/**"
+  excluir: []                           # nunca se excluyen variantes por su numeración
+  fuentes_en_repositorio:               # escenario sin-fuentes: el banco no confirmó CSD ni DDL completos
+    csd: ignorar                        # ignorar | usar
+    ddl: ignorar                        # ignorar | usar
+  prioridad: [BG]                       # solo cambia el orden; siempre se indexa todo el repositorio
+
+codificacion:
+  por_defecto: auto                     # auto prueba UTF-8, después Windows-1252 y Latin-1
+  por_ruta: []                          # ejemplo: - { patron: "XX/src/**", pagina: cp284 }
+
+concurrencia:
+  llamadas_modelo_inicial: 2            # sube mientras no haya rechazos ni latencias altas
+  llamadas_modelo_max: 8
+
+cuota:
+  tokens_por_corrida: 2000000           # propuesta; se ajusta con las fichas de brdx models probe
+
+seguimiento:
+  retencion_dias: 180
+
+brd:
+  versiones:                            # política por defecto de la guía (sección 8.1)
+    primer_borrador: "0.1"              # siguientes borradores: 0.2, 0.3…
+    primer_completo: "1.0"              # correcciones o validaciones posteriores: 1.1, 1.2…
+    nueva_linea_base: mayor             # otro commit: 2.0

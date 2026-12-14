@@ -1,0 +1,26 @@
+# umbrales.yaml · compuertas y umbrales de calidad
+# Si alguna compuerta no se cumple, la corrida sigue y el BRD sale como borrador con sus pendientes.
+# Referencia: docs/diseno.md, "Métricas y compuertas"; docs/brdx-cli-modulos.md, 7.5.
+version: 1
+compuertas:                             # porcentaje mínimo
+  parseo: 100
+  llamadas_resueltas: 100
+  dependencias_externas: 100
+  decisiones_clasificadas: 100
+  decisiones_con_regla: 100
+  efectos_explicados: 100
+  ramas_con_escenario: 100
+  mensajes_documentados: 100
+  anclas_validas: 100
+  glosario: 100
+
+precision:
+  objetivo: 95                          # propuesta; se acuerda en el piloto (decisión P-08)
+
+revision:
+  muestra_porcentaje: 10                # muestra aleatoria para medir precisión, además de todas las reglas de confianza baja
+  muestra_minima: 20
+  confianza_minima: 0.80                # por debajo, la regla va a revisión obligatoria
+
+contraste:
+  umbral_propuesta: 0.70                # confianza mínima para mostrar una propuesta del modelo; ninguna se acepta sola
